@@ -1,0 +1,353 @@
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: #020c18;
+  color: #e0f4ff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Фоновая анимация */
+.bg-detroit {
+  background: radial-gradient(ellipse at 20% 50%, rgba(0, 100, 200, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(80, 0, 180, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 50% 80%, rgba(0, 200, 255, 0.05) 0%, transparent 50%),
+              linear-gradient(180deg, #020c18 0%, #040d1a 50%, #020c18 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Сканлайны */
+.bg-detroit::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 180, 255, 0.012) 2px,
+    rgba(0, 180, 255, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Сетка */
+.bg-detroit::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    linear-gradient(rgba(0, 180, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.content-layer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Заголовок */
+.detroit-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.title-glow {
+  text-shadow:
+    0 0 10px rgba(0, 200, 255, 0.8),
+    0 0 30px rgba(0, 200, 255, 0.5),
+    0 0 60px rgba(0, 200, 255, 0.3);
+  color: #00c8ff;
+}
+
+.subtitle-glow {
+  text-shadow:
+    0 0 8px rgba(180, 100, 255, 0.8),
+    0 0 20px rgba(180, 100, 255, 0.5);
+  color: #c87aff;
+}
+
+/* Декоративная линия */
+.deco-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #00c8ff, #c87aff, transparent);
+  position: relative;
+}
+.deco-line::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 4px;
+  background: #00c8ff;
+  box-shadow: 0 0 10px #00c8ff;
+}
+
+/* Карусель */
+.carousel-container {
+  perspective: 1200px;
+  position: relative;
+}
+
+/* Карточка */
+.card-wrapper {
+  position: relative;
+  width: 320px;
+  height: 520px;
+  flex-shrink: 0;
+}
+
+/* Flip анимация */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 1px solid;
+  overflow: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* Стекло-эффект карточки */
+.card-glass {
+  background: rgba(4, 15, 35, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+/* Угловые декоры карточки */
+.card-front::before,
+.card-back::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 20px; height: 20px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-radius: 16px 0 0 0;
+  border-color: inherit;
+}
+.card-front::after,
+.card-back::after {
+  content: '';
+  position: absolute;
+  bottom: 0; right: 0;
+  width: 20px; height: 20px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-radius: 0 0 16px 0;
+  border-color: inherit;
+}
+
+/* Иконка карточки */
+.card-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* Номер карточки */
+.card-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  opacity: 0.5;
+  letter-spacing: 0.2em;
+}
+
+/* Заголовок карточки */
+.card-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Разделитель */
+.card-divider {
+  height: 1px;
+  opacity: 0.4;
+}
+
+/* Текст карточки */
+.card-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-weight: 400;
+  opacity: 0.9;
+  flex: 1;
+}
+
+/* Тег */
+.card-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  opacity: 0.7;
+  align-self: flex-start;
+}
+
+/* Кнопки навигации */
+.nav-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 200, 255, 0.5);
+  background: rgba(0, 200, 255, 0.08);
+  color: #00c8ff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.nav-btn:hover {
+  border-color: #00c8ff;
+  background: rgba(0, 200, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.4), inset 0 0 20px rgba(0, 200, 255, 0.1);
+  transform: scale(1.05);
+}
+
+.nav-btn:active {
+  transform: scale(0.97);
+}
+
+/* Индикаторы */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(0, 200, 255, 0.25);
+  border: 1px solid rgba(0, 200, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #00c8ff;
+  box-shadow: 0 0 10px #00c8ff, 0 0 20px rgba(0, 200, 255, 0.5);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.dot:hover:not(.active) {
+  background: rgba(0, 200, 255, 0.5);
+}
+
+/* Счётчик */
+.counter {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: rgba(0, 200, 255, 0.6);
+  letter-spacing: 0.2em;
+}
+
+/* Подсказка переворота */
+.flip-hint {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: rgba(0, 200, 255, 0.4);
+  letter-spacing: 0.15em;
+  text-align: center;
+  animation: pulse-hint 2s ease-in-out infinite;
+}
+
+@keyframes pulse-hint {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Футер */
+.footer-box {
+  border: 1px solid rgba(0, 200, 255, 0.2);
+  background: rgba(0, 200, 255, 0.04);
+  border-radius: 8px;
+  padding: 20px 32px;
+  text-align: center;
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Мигающий курсор */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Пульс декора */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px currentColor; }
+  50% { box-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+}
+
+/* Горизонтальный скролл скрыт */
+.cards-track {
+  display: flex;
+  gap: 0;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Clip текста заголовка */
+.clip-text {
+  background: linear-gradient(135deg, #00c8ff 0%, #c87aff 50%, #00c8ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
